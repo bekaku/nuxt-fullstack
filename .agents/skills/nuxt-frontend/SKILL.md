@@ -234,5 +234,6 @@ Use a permission code that exists in the seed, and the same code in the page's `
 - [ ] All new strings exist in `en` and `th`.
 - [ ] Calls go through `useApi()`; response types use `ResponseEntity<T>` / `ApiResponse<T>`.
 - [ ] `pnpm typecheck` passes; `pnpm build` for runtime/SSR changes. Do **not** run `pnpm lint`.
+- [ ] Unsaved-changes leave guard is active (`useCrudForm` provides `useLeaveGuard` on `entity`; pass `leaveGuardSource` if state lives outside `entity`, and non-CRUD forms call `useLeaveGuard` directly).
 - [ ] If the dev server is available: open the page, check list/search/sort/paging, new/edit/delete,
       a user without permission, both languages, dark mode, and mobile width. Report what you could not check.

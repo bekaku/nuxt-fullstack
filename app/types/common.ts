@@ -216,6 +216,7 @@ export interface CrudFormApiOptions {
   methodPutIncludeId?: boolean;
   methodPut?: IMethod;
   entity?: any;
+  leaveGuardSource?: () => unknown;
 }
 export interface DefaultAxiosInstance {
   Accept: string;

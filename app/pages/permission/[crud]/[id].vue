@@ -4,7 +4,7 @@ import type { LabelValue } from "~/types/common";
 import type { Permission } from "~/types/models";
 
 definePageMeta({
-  pageName: "model_permission",
+  pageName: "model.permission.table",
   requiresPermission: ["permission_view", "permission_add", "permission_edit"],
 });
 
@@ -15,7 +15,7 @@ const schema = z.object({
     .min(1, t("error.validateRequireField"))
     .describe(
       uiConfig({
-        label: t("model_permission_name"),
+        label: t("model.permission.name"),
         description: "This is help text for Permission code",
         icon: "lucide:key",
         trailingIcon: "lucide:file-headphone",
@@ -42,7 +42,7 @@ const schema = z.object({
     .string()
     .describe(
       uiConfig({
-        label: t("model_permission_description"),
+        label: t("model.permission.description"),
         ui: {
           type: "textarea",
           maxlength: 125,
@@ -100,7 +100,7 @@ const {
 <template>
   <BaseDashboardPanel
     id="permission-crud-index"
-    :title="$t('model_permission')"
+    :title="$t('model.permission.table')"
   >
     <BaseForm
       :zod-schema="schema"
@@ -110,7 +110,7 @@ const {
       :loading="loading"
       :crud-name="crudName"
       icon="lucide:shield-cog-corner"
-      :title="$t('model_permission')"
+      :title="$t('model.permission.table')"
       description="Permission management"
       orientation="horizontal"
       class="max-w-[1020px]"

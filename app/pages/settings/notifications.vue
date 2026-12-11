@@ -7,6 +7,11 @@ const state = reactive<{ [key: string]: boolean }>({
   important_updates: true
 })
 
+const { markClean } = useLeaveGuard(() => state)
+onMounted(() => {
+  nextTick(markClean)
+})
+
 const sections = [{
   title: 'Notification channels',
   description: 'Where can we notify you?',

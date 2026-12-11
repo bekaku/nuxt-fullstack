@@ -88,6 +88,9 @@ No Pinia. No test framework.
   via `useLang()`/`$t`; handle `dark:` variants and mobile-first responsive layout.
 - Preserve SSR behavior; keep explicit `color="primary" variant="solid"` on
   primary actions (global button default is `subtle/neutral`).
+- Every form uses the leave guard (`useLeaveGuard`): `useCrudForm` includes it
+  automatically (pass `leaveGuardSource` when form state lives outside `entity`),
+  and non-CRUD forms call `useLeaveGuard` directly.
 
 ## 8. Backend Rules
 

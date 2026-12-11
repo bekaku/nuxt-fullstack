@@ -9,22 +9,7 @@
   "model_meta_description": "Meta description",
   "model_meta_keyword": "Meta keyword",
 
-  "model_user": "ผู้ใช้ระบบ",
-  "model_user_username": "ชื่อผู้ใช้",
-  "model_user_login_password": "รหัสผ่าน",
-  "model_user_comfirm_password": "ยืนยันรหัสผ่าน",
-  "model_user_email": "อีเมล์",
-  "model_user_salt": "salt",
-  "model_user_status": "สถานะ",
-  "model_user_img_name": "รูปภาพ",
-
-  "model_permission_id": "รหัส",
-  "model_permission_crud_table": "ตาราง",
-  "model_permission": "สิทธิ์การใช้งาน",
   "permissionGrant": "สิทธิ์สำหรับกลุ่มผู้ใช้นี้",
-  "model_permission_name": "ชื่อสิทธิ์",
-  "model_permission_status": "สถานะ",
-  "model_permission_description": "รายละเอียด",
   "model_permission_frontEnd": "Frontend",
 
   "model_app_table": "ตารางระบบ",
@@ -49,21 +34,6 @@
 
   "newFolder": "โฟลเดอร์ใหม่",
   "model_folder": "โฟลเดอร์",
-  "model_files_manager": "ไฟล์ของฉัน",
-  "model_files_manager_id": "รหัสไฟล์",
-  "model_files_manager_parent": "ไดเรกทอรี",
-  "model_files_manager_name": "ชื่อ",
-  "model_files_manager_original_file_name": "ชื่อเดิม",
-  "model_files_manager_size": "ขนาด",
-  "model_files_manager_mime": "ชนิด",
-  "model_files_manager_read": "อ่าน",
-  "model_files_manager_write": "เขียน",
-  "model_files_manager_locked": "ล็อค",
-  "model_files_manager_hidden": "ซ่อน",
-  "model_files_manager_created_user": "เจ้าของไฟล์",
-  "model_files_manager_created_at": "สร้างเมื่อ",
-  "model_files_manager_updated_user": "แก้ไขโดย",
-  "model_files_manager_updated_at": "แก้ไขเมื่อ",
 
   "model_page_category": "หมวดหมู่",
   "model_page_category_id": "รหัส",
@@ -92,7 +62,42 @@
   "model_files_directory_name": "ชื่อโฟลเดอร์",
 
   "model": {
-    "role": {
+    "fileManager": {
+      "table": "ไฟล์ของฉัน",
+      "id": "รหัสไฟล์",
+      "parent": "ไดเรกทอรี",
+      "name": "ชื่อ",
+      "originalFileName": "ชื่อเดิม",
+      "size": "ขนาด",
+      "mime": "ชนิด",
+      "read": "อ่าน",
+      "write": "เขียน",
+      "locked": "ล็อค",
+      "hidden": "ซ่อน",
+      "createdUser": "เจ้าของไฟล์",
+      "createdAt": "สร้างเมื่อ",
+      "updatedUser": "แก้ไขโดย",
+      "updatedAt": "แก้ไขเมื่อ"
+    },
+    "permission": {
+      "table": "สิทธิ์การใช้งาน",
+      "id": "รหัส",
+      "crudTable": "ตาราง",
+      "name": "ชื่อสิทธิ์",
+      "status": "สถานะ",
+      "description": "รายละเอียด"
+    },
+    "appUser": {
+      "table": "ผู้ใช้ระบบ",
+      "username": "ชื่อผู้ใช้",
+      "password": "รหัสผ่าน",
+      "confirmPassword": "ยืนยันรหัสผ่าน",
+      "email": "อีเมล์",
+      "salt": "salt",
+      "status": "สถานะ",
+      "imgName": "รูปภาพ"
+    },
+    "appRole": {
       "table": "กลุ่มผู้ใช้งาน",
       "active": "เปิดใช้งาน",
       "frontEnd": "frontEnd",
@@ -105,7 +110,7 @@
       "mobilePhone": "เบอร์โทรศัพท์",
       "positionName": "ตำแหน่ง"
     },
-    "ai_document_meta": {
+    "aiDocumentMeta": {
       "table": "คลังความรู้ AI",
       "metadata": "แท็ก"
     }

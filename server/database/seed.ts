@@ -38,7 +38,7 @@ async function main() {
     ACTIONS.map((action) => ({
       id: nextId(),
       code: `${resource}_${action}`,
-      operationType: action === 'list' || action === 'add'|| action === 'view' || action === 'delete' ? ('CRUD' as const) : ('OTHER' as const),
+      operationType: action === 'list' || action === 'add' || action === 'view' || action === 'edit' || action === 'delete' ? ('CRUD' as const) : ('OTHER' as const),
       module: resource,
       description: `${action} ${resource}`,
     })),

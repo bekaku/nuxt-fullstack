@@ -321,6 +321,12 @@
     "copyID": "คัดลอก ID",
     "setPermissions": " กำหนดสิทธิ์การใช้งาน (Permissions)",
     "searchModuleOrPermission": "ค้นหาโมดูล หรือชื่อสิทธิ์",
+    "permissionCrudTitle": "จัดการข้อมูล (CRUD)",
+    "permissionReportTitle": "รายงาน",
+    "permissionFeatureTitle": "ฟีเจอร์",
+    "permissionOtherTitle": "สิทธิ์อื่นๆ",
+    "permissionModule": "โมดูล",
+    "permissionExtraCount": "เพิ่มเติม {count} รายการ",
     "enterPassword": "ป้อนรหัสผ่าน",
     "waeakPassword": "รหัสผ่านที่เดาง่าย",
     "mediumPassword": "รหัสผ่านระดับปานกลาง",
@@ -333,7 +339,9 @@
     "addImagelink": "เพิ่มลิงก์รูปภาพ",
     "copyToClipboard": "คัดลอกไปยังคลิปบอร์ด",
     "confirm": "ยืนยัน",
-    "generateApiKey": "สร้างคีย์"
+    "generateApiKey": "สร้างคีย์",
+    "leaveGuardTitle": "ข้อมูลอาจสูญหาย?",
+    "leaveGuardDescription": "ท่านยังไม่ได้บันทึกข้อมูล แน่ใจที่ออกจากหน้าจอนี้?"
   },
   "drive": {
     "title": "ไฟล์ของฉัน",

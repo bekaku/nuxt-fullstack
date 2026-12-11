@@ -19,3 +19,5 @@ Read this when debugging related behavior or touching the affected area. Do not 
 - NEVER fetch a user-supplied URL with plain `$fetch`/`fetch` on the server (SSRF) — use `fetchPublicHtml` / `assertPublicHttpUrl` from `server/utils/safeFetch.ts`. NEVER stream or delete a `file_manager` row without `assertFileAccess` (owner or `file_manager_<action>` permission).
 
 - NEVER wrap handler code in `try/catch` that converts every error to 500 or returns `error.message` — rethrow errors that have `statusCode`, and use `serverException(error)` for the rest.
+
+- `useLeaveGuard` (`beforeunload` + `onBeforeRouteLeave`): browsers ignore custom messages on `beforeunload` and show their own built-in prompt; always call `markClean()` after `nextTick` (after async data load and mount/watcher normalisations settle) so initial normalisation does not mark the form dirty.

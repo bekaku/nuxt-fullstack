@@ -36,8 +36,13 @@ export const useCrudForm = <T>(options: CrudFormApiOptions, entity: Ref<Partial<
     })
   }
   const isEditMode = computed<boolean>(() => crudAction.value !== 'view');
+  const leaveGuard = useLeaveGuard(
+    () => (options.leaveGuardSource ? options.leaveGuardSource() : entity.value),
+    () => isEditMode.value
+  );
   const onEnableEditForm = () => {
     crudAction.value = 'edit';
+    nextTick(() => leaveGuard.markClean());
   }
   const apiEnpoint = computed(() => {
     //springboot: pascalToCamelCase(crudName.value), pascalToKebab(crudName.value)
@@ -104,6 +109,8 @@ export const useCrudForm = <T>(options: CrudFormApiOptions, entity: Ref<Partial<
         entity.value.id = null;
       }
     }
+    await nextTick();
+    leaveGuard.markClean();
   };
   const resetEntity = () => {
     for (const key in entity.value) {
@@ -200,7 +207,11 @@ export const useCrudForm = <T>(options: CrudFormApiOptions, entity: Ref<Partial<
       }
 
       if (!options.preventRedirectToList) {
+        leaveGuard.allowLeave();
         onBack();
+      } else {
+        await nextTick();
+        leaveGuard.markClean();
       }
     } catch (error: any) {
       console.error('useCrudForm>onSubmit', error);
@@ -233,6 +244,7 @@ export const useCrudForm = <T>(options: CrudFormApiOptions, entity: Ref<Partial<
       if (import.meta.dev) {
         console.log('useCrudFrom > onDelete', deleteApiEndpoint.value, response);
       }
+      leaveGuard.allowLeave();
       onBack();
     } catch (error: any) {
       console.error('useCrudForm>onDelete', error);
@@ -265,6 +277,12 @@ export const useCrudForm = <T>(options: CrudFormApiOptions, entity: Ref<Partial<
   if (options?.fectchDataOnLoad === undefined || options?.fectchDataOnLoad) {
     preFectData();
   }
+  onMounted(async () => {
+    await nextTick();
+    if (!loading.value) {
+      leaveGuard.markClean();
+    }
+  });
   onBeforeUnmount(() => {
     resetEntity();
   });
@@ -279,6 +297,9 @@ export const useCrudForm = <T>(options: CrudFormApiOptions, entity: Ref<Partial<
     fetchDataLink,
     firstLoaded,
     isEditMode,
+    isDirty: leaveGuard.isDirty,
+    markClean: leaveGuard.markClean,
+    allowLeave: leaveGuard.allowLeave,
   };
 
 }

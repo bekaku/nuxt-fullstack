@@ -3,7 +3,7 @@ import type { ILanguge, ILocales } from "~/types/common";
 export const useLang = () => {
   const nuxtApp = useNuxtApp();
   // const { t, locale, setLocale } = useI18n({ useScope: 'global' });
-  const { t, locale, setLocale } = nuxtApp.$i18n;
+  const { t, te, locale, setLocale } = nuxtApp.$i18n;
   // const t = nuxtApp.$i18n.t;
   const timeout = ref<any>();
   const availableLocales: ILocales[] = [
@@ -57,6 +57,7 @@ export const useLang = () => {
   })
   return {
     t,
+    te,
     locale,
     onSetLocale,
     onSwitchLocale,

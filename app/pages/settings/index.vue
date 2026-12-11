@@ -38,6 +38,11 @@ const profile = reactive<Partial<ProfileSchema> & Record<string, any>>({
   bio: undefined,
 });
 
+const { markClean } = useLeaveGuard(() => ({ profile, avatarFiles: avatarFiles.value }));
+onMounted(() => {
+  nextTick(markClean);
+});
+
 const getAvatar = computed(() => {
   if (avatarFiles.value && avatarFiles.value.length > 0) {
     return avatarFiles.value[0]?.filePath;
@@ -90,6 +95,8 @@ async function onSubmit(event: FormSubmitEvent<ProfileSchema>) {
         username: response.data.username,
         avatar: response.data.avatar,
       };
+      await nextTick();
+      markClean();
       toast.add({
         description: t("success.updateSuccesfull"),
         icon: "i-lucide-check",
@@ -144,7 +151,7 @@ async function onSubmit(event: FormSubmitEvent<ProfileSchema>) {
       <USeparator />
       <UFormField
         name="email"
-        :label="$t('model_user_email')"
+        :label="$t('model.appUser.email')"
         :description="$t('base.settingEmailDescription')"
         required
         class="flex max-sm:flex-col justify-between items-start gap-4"
@@ -159,7 +166,7 @@ async function onSubmit(event: FormSubmitEvent<ProfileSchema>) {
       <USeparator />
       <UFormField
         name="username"
-        :label="$t('model_user_username')"
+        :label="$t('model.appUser.username')"
         :description="$t('base.settingUsernameDescription')"
         required
         class="flex max-sm:flex-col justify-between items-start gap-4"

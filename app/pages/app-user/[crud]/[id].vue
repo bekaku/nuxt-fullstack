@@ -4,7 +4,7 @@ import type { LabelValue, ResponseEntity } from "~/types/common";
 import type { AppRole, AppUser } from "~/types/models";
 
 definePageMeta({
-  pageName: "model_user",
+  pageName: "model.appUser.table",
   requiresPermission: ["app_user_view", "app_user_add", "app_user_edit"],
 });
 
@@ -34,7 +34,7 @@ const schemaBase = z.object({
     .min(1, t("error.validateRequireField"))
     .describe(
       uiConfig({
-        label: t("model_user_email"),
+        label: t("model.appUser.email"),
         icon: "lucide:mail",
         ui: {
           type: "text",
@@ -54,7 +54,7 @@ const schemaBase = z.object({
     .or(z.literal(""))
     .describe(
       uiConfig({
-        label: t("model_user_username"),
+        label: t("model.appUser.username"),
         description: `${t("helper.username1")}, ${t("helper.username2")}, ${t("helper.username3")}, ${t("helper.username4")}, ${t("helper.username5")}`,
         icon: "lucide:user-pen",
         ui: {
@@ -70,7 +70,7 @@ const schemaBase = z.object({
     .min(8, t("error.requiredMinString", { count: 8 }))
     .describe(
       uiConfig({
-        label: t("model_user_login_password"),
+        label: t("model.appUser.password"),
         icon: "lucide:user-round-key",
         ui: {
           type: "password",
@@ -95,7 +95,7 @@ const schemaBase = z.object({
     .array(z.string())
     .describe(
       uiConfig({
-        label: t("model_role"),
+        label: t("model.appRole.table"),
         ui: {
           type: "text",
         },
@@ -117,7 +117,7 @@ const schema = computed(() => {
       .optional()
       .describe(
         uiConfig({
-          label: t("model_user_login_password"),
+          label: t("model.appUser.password"),
           icon: "lucide:user-round-key",
           ui: {
             type: "password",
@@ -207,7 +207,7 @@ const onSubmit = async () => {
 };
 </script>
 <template>
-  <BaseDashboardPanel id="app-user-crud-index" :title="$t('model_user')">
+  <BaseDashboardPanel id="app-user-crud-index" :title="$t('model.appUser.table')">
     <BaseForm
       :zod-schema="schema"
       v-model="state"
@@ -216,7 +216,7 @@ const onSubmit = async () => {
       :loading="loading"
       :crud-name="crudName"
       icon="lucide:user"
-      :title="$t('model_user')"
+      :title="$t('model.appUser.table')"
       orientation="horizontal"
       class="max-w-[1020px]"
       @on-back="onBack"
@@ -240,7 +240,7 @@ const onSubmit = async () => {
           <UFormField
             v-if="state"
             :orientation="isMobile ? 'vertical' : 'horizontal'"
-            :label="t('model_role')"
+            :label="t('model.appRole.table')"
             name="selectedRoles"
             class="w-full"
             :ui="{

@@ -7,7 +7,7 @@ import {
 import type { AiDocumentMeta } from "~/types/models";
 
 definePageMeta({
-  pageName: "model.ai_document_meta.table",
+  pageName: "model.aiDocumentMeta.table",
   requiresPermission: ["ai_document_meta_list"],
 });
 
@@ -51,7 +51,7 @@ const {
 const columns = ref<TableColumn<AiDocumentMeta>[]>([
   {
     accessorKey: "fileMime",
-    header: t("model_files_manager_mime"),
+    header: t("model.fileManager.mime"),
     cell: ({ row }) => {
       const mime = row.getValue("fileMime") as string;
 
@@ -63,7 +63,7 @@ const columns = ref<TableColumn<AiDocumentMeta>[]>([
   },
   {
     accessorKey: "fileName",
-    header: t("model_files_manager_name"),
+    header: t("model.fileManager.name"),
     cell: ({ row }) => row.getValue("fileName"),
     meta: {
       options: {
@@ -77,7 +77,7 @@ const columns = ref<TableColumn<AiDocumentMeta>[]>([
   },
   {
     accessorKey: "metadata",
-    header: t("model.ai_document_meta.metadata"),
+    header: t("model.aiDocumentMeta.metadata"),
     cell: ({ row }) => {
       const metas: string[] = row.getValue("metadata");
       return h(
@@ -190,11 +190,11 @@ const onSyncDatabaseSchema = async () => {
 <template>
   <BaseDashboardPanel
     id="ai-document-meta-index"
-    :title="$t('model.ai_document_meta.table')"
+    :title="$t('model.aiDocumentMeta.table')"
   >
     <BaseTable
       icon="lucide:brain-circuit"
-      :title="$t('model.ai_document_meta.table')"
+      :title="$t('model.aiDocumentMeta.table')"
       :crud-name="crudName"
       :list="dataList"
       :show-checkbox="true"

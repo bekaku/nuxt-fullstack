@@ -7,7 +7,7 @@ import {
 import type { AppRole, Permission } from "~/types/models";
 
 definePageMeta({
-  pageName: 'model.role.table',
+  pageName: 'model.appRole.table',
   requiresPermission: ["app_role_list"],
   // breadcrumbs: ExampleHomeBreadcrumb,
   // tabs: TabTest,
@@ -52,7 +52,7 @@ const {
 const columns = ref<TableColumn<AppRole>[]>([
   {
     accessorKey: "name",
-    header: t("model.role.name"),
+    header: t("model.appRole.name"),
     cell: ({ row }) => row.getValue("name"),
     meta: {
       options: {
@@ -105,10 +105,10 @@ const onCellTypeClick = (index: number) => {
 </script>
 
 <template>
-  <BaseDashboardPanel id="app-role-index" :title="$t('model.role.table')">
+  <BaseDashboardPanel id="app-role-index" :title="$t('model.appRole.table')">
     <BaseTable
       icon="lucide:users-round"
-      :title="$t('model.role.table')"
+      :title="$t('model.appRole.table')"
       :crud-name="crudName"
       :list="dataList"
       :show-checkbox="true"

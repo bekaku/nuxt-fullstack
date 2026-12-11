@@ -320,6 +320,12 @@
     "copyID": "Copy ID",
     "setPermissions": " Define user permissions.",
     "searchModuleOrPermission": "Search for the module or permission name.",
+    "permissionCrudTitle": "Data management (CRUD)",
+    "permissionReportTitle": "Reports",
+    "permissionFeatureTitle": "Features",
+    "permissionOtherTitle": "Other permissions",
+    "permissionModule": "Module",
+    "permissionExtraCount": "{count} more",
     "enterPassword": "Enter a password",
     "waeakPassword": "Weak password",
     "mediumPassword": "Medium password",
@@ -332,7 +338,9 @@
     "addImagelink": "Add image link",
     "copyToClipboard": "Copy to clipboard",
     "confirm": "Confirm",
-    "generateApiKey": "Generate API KEY"
+    "generateApiKey": "Generate API KEY",
+    "leaveGuardTitle": "Data may be lost?",
+    "leaveGuardDescription": "You have not saved your changes. Are you sure you want to leave this page?"
   },
   "drive": {
     "title": "My Files",

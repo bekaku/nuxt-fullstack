@@ -25,7 +25,7 @@ export const useMenu = () => {
         defaultOpen: true,
         children: [
           {
-            label: t("model_permission"),
+            label: t("model.permission.table"),
             icon: "lucide:lock-keyhole",
             to: "/permission",
             permissions: ['permission_list'],
@@ -39,7 +39,7 @@ export const useMenu = () => {
         defaultOpen: true,
         children: [
           {
-            label: t('model.ai_document_meta.table'),
+            label: t('model.aiDocumentMeta.table'),
             icon: "lucide:brain-circuit",
             to: "/ai-document-meta",
             permissions: ['ai_document_meta_list'],

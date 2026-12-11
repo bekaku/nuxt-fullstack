@@ -9,21 +9,6 @@
   "model_meta_description": "Meta description",
   "model_meta_keyword": "Meta keyword",
 
-  "model_user": "Users",
-  "model_user_username": "Username",
-  "model_user_login_password": "Password",
-  "model_user_comfirm_password": "Confirm password",
-  "model_user_email": "email",
-  "model_user_salt": "salt",
-  "model_user_status": "status",
-  "model_user_img_name": "Image",
-
-  "model_permission_id": "Id",
-  "model_permission": "Permission",
-  "model_permission_crud_table": "crud_table",
-  "model_permission_name": "Permission name",
-  "model_permission_status": "Status",
-  "model_permission_description": "Description",
   "model_permission_frontEnd": "Frontend",
 
   "model_role": "Role",
@@ -44,21 +29,6 @@
   "model_api_client_updated_at": "Updated at",
   "newFolder": "New folder",
   "model_folder": "Folder",
-  "model_files_manager": "My files",
-  "model_files_manager_id": "Id",
-  "model_files_manager_parent": "Directory",
-  "model_files_manager_name": "Name",
-  "model_files_manager_original_file_name": "Original file name",
-  "model_files_manager_size": "Size",
-  "model_files_manager_mime": "Mime",
-  "model_files_manager_read": "Read",
-  "model_files_manager_write": "Write",
-  "model_files_manager_locked": "Locked",
-  "model_files_manager_hidden": "Hidden",
-  "model_files_manager_created_user": "Owner",
-  "model_files_manager_created_at": "Created at",
-  "model_files_manager_updated_user": "Updated user",
-  "model_files_manager_updated_at": "Updated at",
 
   "model_page_category": "Page category",
   "model_page_category_id": "Id",
@@ -83,7 +53,42 @@
   "model_files_directory_id": "Id",
   "model_files_directory_name": "Folder name",
   "model": {
-    "role": {
+    "fileManager": {
+      "table": "My files",
+      "id": "Id",
+      "parent": "Directory",
+      "name": "Name",
+      "originalFileName": "Original file name",
+      "size": "Size",
+      "mime": "Mime",
+      "read": "Read",
+      "write": "Write",
+      "locked": "Locked",
+      "hidden": "Hidden",
+      "createdUser": "Owner",
+      "createdAt": "Created at",
+      "updatedUser": "Updated user",
+      "updatedAt": "Updated at"
+    },
+    "permission": {
+      "table": "Permission",
+      "id": "Id",
+      "crudTable": "crud_table",
+      "name": "Permission name",
+      "status": "Status",
+      "description": "Description"
+    },
+    "appUser": {
+      "table": "Users",
+      "username": "Username",
+      "password": "Password",
+      "confirmPassword": "Confirm password",
+      "email": "email",
+      "salt": "salt",
+      "status": "status",
+      "imgName": "Image"
+    },
+    "appRole": {
       "table": "Role",
       "active": "Active",
       "frontEnd": "FrontEnd",
@@ -96,7 +101,7 @@
       "mobilePhone": "Phone no",
       "positionName": "Position"
     },
-    "ai_document_meta": {
+    "aiDocumentMeta": {
       "table": "AI Knowledge Base",
       "metadata": "Tags"
     }
